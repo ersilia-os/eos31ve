@@ -1,0 +1,65 @@
+{
+  "eos_id": "eos31ve",
+  "slug": "ncats-hlm",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "Public subset only: 900 compounds that NCATS deposited in PubChem. The served 2022 model was trained on 3,440 compounds (80% of about 4,300 in-house); which of them are in this file is not known.",
+  "licence_note": "NCATS deposits ADME data in PubChem through NCATS OpenData; the terms are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "public_only",
+  "n_trained": 3440,
+  "data_match": "close",
+  "endpoints": [
+    {
+      "name": "hlm_proba1",
+      "status": "extracted",
+      "file": "data/hlm_proba1.csv",
+      "n_rows": 900,
+      "n_positives": 358,
+      "label_type": "binary",
+      "label_rule": "1 = unstable, half-life < 30 min in human liver microsomes (Class=1); 0 = stable",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1963597/CSV",
+      "dataset_url": "https://pubchem.ncbi.nlm.nih.gov/bioassay/1963597",
+      "source_key": "column Analysis Comment (Class=0, Class=1)",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://opendata.ncats.nih.gov/",
+      "data_license_basis": "database-terms",
+      "evidence": "Checkpoint model/checkpoints/gcnn_model.pt (Chemprop args): train_data_size 3440, random split 0.8/0.1/0.1, data_path hlm/chemprop_model_preliminary/training.csv. PubChem AID 1963597 CSV (2026-12-22): 900 data rows, labels equal the stored file for all 900.",
+      "confidence": "high",
+      "note": "PubChem outcome Active means stable here: the label is the deposit's Class column, not the activity outcome. One stored SMILES (gemcitabine hydrochloride) is written differently from today's deposit."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "rlm_stability",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "NCATS rat liver microsomal stability, in-house set (public subset: PubChem AID 1508591)",
+      "dataset_url": "https://pubchem.ncbi.nlm.nih.gov/bioassay/1508591",
+      "reason_code": "confidential",
+      "reason": "The model feeds the prediction of a rat liver microsomal (RLM) classifier into the HLM model. The RLM classifier was trained on 17,612 NCATS compounds; NCATS released about 2,500 of them, stored in the eos5505 record.",
+      "copied_from": "eos5505",
+      "label_origin": "measured",
+      "negatives": "measured",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://opendata.ncats.nih.gov/",
+      "data_license_basis": "database-terms",
+      "evidence": "model/checkpoints/rlm_gcnn_model.pt is byte-identical to eos5505's gcnn_model.pt (git blob b880c11); Chemprop args: train_data_size 17612, data_path rlm/data/rlm.csv",
+      "confidence": "high",
+      "training_subset": "none",
+      "data_match": "none",
+      "note": "The model that makes this input was trained on 17,612 molecules, of which only a part is public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-22"
+  }
+}
